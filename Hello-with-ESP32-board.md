@@ -1,6 +1,6 @@
 # Hello with ESP32 board
 * Tools -> Board -> ESP32 Dev Module
-* Tools -> Ports
+* Tools -> Ports. -> `xxxusb serial port`
 
 ## Write first program
 ```
