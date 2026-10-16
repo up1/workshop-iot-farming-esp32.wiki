@@ -3,6 +3,10 @@
    * Install `ESP32 Board Manager` in Arduino IDE
      * Go to menu `Preferences → Additional Board Manager`
      * Add URL=`https://espressif.github.io/arduino-esp32/package_esp32_index.json`
+   * Install ESP32 Board Package
+     * Go to menu `Tools → Board → Board Manager`
+     * Search with `esp32`
+     * Choose `esp32 by Espressif Systems`
 * [Arduino CLI](https://github.com/arduino/arduino-cli/releases)
   * [Getting start](https://arduino.github.io/arduino-cli/1.5/getting-started/)
 
