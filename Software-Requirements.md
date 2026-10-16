@@ -14,3 +14,15 @@
 $arduino-cli version
 arduino-cli  Version: 1.5.2-rc.1 Commit: fef6e48df Date: 2026-07-23T11:12:51Z
 ```
+
+List of board list
+```
+$arduino-cli board list         
+Port                            Protocol Type              Board Name FQBN Core
+/dev/cu.Bluetooth-Incoming-Port serial   Serial Port       Unknown
+/dev/cu.KILBURNII               serial   Serial Port       Unknown
+/dev/cu.QCYAilyPods             serial   Serial Port       Unknown
+/dev/cu.XO-X33                  serial   Serial Port       Unknown
+/dev/cu.debug-console           serial   Serial Port       Unknown
+/dev/cu.usbserial-A5069RR4      serial   Serial Port (USB) Unknown
+```
