@@ -11,3 +11,5 @@
 * Analog Input: สำหรับการอ่านค่าจากเซ็นเซอร์แบบ analog
 * PWM Output: สำหรับการสร้างสัญญาณ PWM(Pulse Width Modulation) เช่น ควบคุมความสว่างของ LED
   * a technique used to simulate analog behavior using digital signals
+
+## 
