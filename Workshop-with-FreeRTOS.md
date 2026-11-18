@@ -15,21 +15,39 @@
 
 ### Demo code with sequential processing
 ```
+const int led1Pin = 4;
+const int led2Pin = 5;
+
+const unsigned long timeIntervalLed1 = 5000;
+const unsigned long timeIntervalLed2 = 1000;
+
 void setup() {
-  pinMode(4, OUTPUT);
-  pinMode(5, OUTPUT);
+  pinMode(led1Pin, OUTPUT);
+  pinMode(led2Pin, OUTPUT);
 }
 
-void loop() {
-  // เปิด LED
-  digitalWrite(4, HIGH);  
-  digitalWrite(5, HIGH);
-  delay(5000);            // รอ 5 วินาที
 
-  // ปิด LED
-  digitalWrite(4, LOW);  
-  digitalWrite(5, LOW);   
-  delay(1000);            // รอ 1 วินาที
+long previousTimeLed1 = millis();
+long previousTimeLed2 = millis();
+
+void loop() {
+  unsigned long currentTime = millis();
+
+  int currentledState1 = (digitalRead(led1Pin) == HIGH) ? 0 : 1;
+  int currentledState2 = (digitalRead(led2Pin) == HIGH) ? 0 : 1;
+
+  // Led 1
+  if(currentTime - previousTimeLed1 > timeIntervalLed1) {
+    previousTimeLed1 = currentTime;
+    digitalWrite(led1Pin, currentledState1);
+  }
+
+
+  // Led 2
+  if(currentTime - previousTimeLed2 > timeIntervalLed2) {
+    previousTimeLed2 = currentTime;
+    digitalWrite(led2Pin, currentledState2);
+  }
 }
 ```
 
