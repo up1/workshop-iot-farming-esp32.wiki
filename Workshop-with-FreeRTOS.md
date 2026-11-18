@@ -64,6 +64,7 @@ const int delayLed2 = 1000;
 void taskLed1(void *pvParameters) {
   while (true) {
     digitalWrite(led1Pin, !digitalRead(led1Pin));
+    Serial.printf("Led1 task running on core %d\n", xPortGetCoreID());
     vTaskDelay(delayLed1 / portTICK_PERIOD_MS);
   }
 }
@@ -72,23 +73,25 @@ void taskLed1(void *pvParameters) {
 void taskLed2(void *pvParameters) {
   while (true) {
     digitalWrite(led2Pin, !digitalRead(led2Pin));
+    Serial.printf("Led2 task running on core %d\n", xPortGetCoreID());
     vTaskDelay(delayLed2 / portTICK_PERIOD_MS);
   }
 }
 
 void setup() {
+  Serial.begin(115200);
+
   pinMode(led1Pin, OUTPUT);
   pinMode(led2Pin, OUTPUT);
 
   // xTaskCreate(function, name, stack size, parameter, priority, handle)
-  xTaskCreate(taskLed1, "Led1", 1024, NULL, 1, NULL);
-  xTaskCreate(taskLed2, "Led2", 1024, NULL, 1, NULL);
+  xTaskCreate(taskLed1, "Led1", 2048, NULL, 1, NULL);
+  xTaskCreate(taskLed2, "Led2", 2048, NULL, 1, NULL);
 }
 
 void loop() {
   // Nothing here, the tasks do all the work
 }
-
 ```
 
 
