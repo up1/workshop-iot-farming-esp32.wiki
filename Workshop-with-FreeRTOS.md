@@ -51,5 +51,45 @@ void loop() {
 }
 ```
 
+### Demo code with FreeRTOS
+```
+const int led1Pin = 4;
+const int led2Pin = 5;
+
+// Delay in milliseconds
+const int delayLed1 = 5000;
+const int delayLed2 = 1000;
+
+// Task 1: toggle LED 1 every 5 seconds
+void taskLed1(void *pvParameters) {
+  while (true) {
+    digitalWrite(led1Pin, !digitalRead(led1Pin));
+    vTaskDelay(delayLed1 / portTICK_PERIOD_MS);
+  }
+}
+
+// Task 2: toggle LED 2 every 1 second
+void taskLed2(void *pvParameters) {
+  while (true) {
+    digitalWrite(led2Pin, !digitalRead(led2Pin));
+    vTaskDelay(delayLed2 / portTICK_PERIOD_MS);
+  }
+}
+
+void setup() {
+  pinMode(led1Pin, OUTPUT);
+  pinMode(led2Pin, OUTPUT);
+
+  // xTaskCreate(function, name, stack size, parameter, priority, handle)
+  xTaskCreate(taskLed1, "Led1", 1024, NULL, 1, NULL);
+  xTaskCreate(taskLed2, "Led2", 1024, NULL, 1, NULL);
+}
+
+void loop() {
+  // Nothing here, the tasks do all the work
+}
+
+```
+
 
 ## Example 2 :: Make JSON, Connect WiFi, Send data to API
