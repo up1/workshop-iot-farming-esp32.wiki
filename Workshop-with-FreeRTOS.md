@@ -91,6 +91,8 @@ void setup() {
 
 void loop() {
   // Nothing here, the tasks do all the work
+  Serial.printf("Main loop running on core %d\n", xPortGetCoreID());
+  delay(1000);
 }
 ```
 
