@@ -1,4 +1,4 @@
-# HC-SR501 PIR Motion Sensor
+# HC-SR501 PIR Motion Sensor (PIR Sensor HC-SR501)
 * ตรวจจับความเคลื่อนไหวอินฟราเรด
 
 ## การต่อสายไฟ (Wiring)
