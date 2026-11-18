@@ -97,6 +97,7 @@ void loop() {
 ```
 
 ### Demo code with pause and resume tasks
+* Button on pin D22
 ```
 const int led1Pin = 4;
 const int led2Pin = 5;
