@@ -167,5 +167,3 @@ void loop() {
   delay(100);  // poll + simple debounce
 }
 ```
-
-## Example 2 :: Make JSON, Connect WiFi, Send data to API
