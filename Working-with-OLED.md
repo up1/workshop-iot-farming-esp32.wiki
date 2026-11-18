@@ -1,4 +1,5 @@
 # OLED 0.96 นิ้ว (128x64 พิกเซล) แบบ 4 ขา (I2C) 
+* Organic Light-Emitting Diode
 
 
 ## Specification
