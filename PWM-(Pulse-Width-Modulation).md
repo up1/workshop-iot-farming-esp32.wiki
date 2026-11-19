@@ -33,4 +33,50 @@ Full | 255 | 100% | Maximum brightness
 * ควบคุมความเร็วมอเตอร์: ยิ่ง Duty Cycle สูง มอเตอร์ยิ่งหมุนเร็ว
 * ควบคุมเซอร์โวมอเตอร์ (Servo): ใช้ความกว้างของสัญญาณ (Pulse) สั่งให้หมุนไปยังองศาต่างๆ
 
+## Example code with analogWrite()
+```
+const int ledPin = 4; 
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  // 1. ปรับความสว่างแบบ Dim (สว่างน้อย ~15%)
+  analogWrite(ledPin, 40);
+  delay(1500);
+
+  // 2. ปรับความสว่างปานกลาง (50%)
+  analogWrite(ledPin, 128);
+  delay(1500);
+
+  // 3. ปรับความสว่างสูงสุด (100%)
+  analogWrite(ledPin, 255);
+  delay(1500);
+}
+```
+
+## Example 2 :: with Fade
+```
+const int ledPin = 4;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  // ค่อยๆ สว่างขึ้น (0 -> 255)
+  for (int brightness = 0; brightness <= 255; brightness++) {
+    analogWrite(ledPin, brightness);
+    delay(10); // หน่วงเวลา 10ms ต่อ 1 ระดับ
+  }
+
+  // ค่อยๆ หรี่ลงจนดับ (255 -> 0)
+  for (int brightness = 255; brightness >= 0; brightness--) {
+    analogWrite(ledPin, brightness);
+    delay(10);
+  }
+}
+```
+
 
