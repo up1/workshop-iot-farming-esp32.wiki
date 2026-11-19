@@ -1,5 +1,12 @@
 # Detail
 Separating your DHT11 sensor readings and Wi-Fi REST API uploads into two dedicated FreeRTOS tasks prevents slow HTTP requests from blocking sensor polling
+* SensorTask
+* NetworkTask
+
+## Key Architectural Choices
+* Passing a struct via Queue. Instead of managing two separate queues for temperature and humidity, bundling both floats into SensorData guarantees they stay synchronized when dequeued.
+* 8192-byte stack on Core 0. HTTPClient and string concatenation consume significant memory; allocating 8192 bytes prevents Guru Meditation Error stack overflows during network requests.
+* Built-in buffering. Because sensorQueue holds up to 10 readings, temporary Wi-Fi drops will not lose sensor data unless the outage lasts longer than 30 seconds (10 readings × 3 seconds).
 
 
 ## Example Code
