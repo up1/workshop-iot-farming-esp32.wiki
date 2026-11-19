@@ -22,3 +22,6 @@ Security | TLS (HTTPS) | DTLS (Datagram TLS) or OSCORE
 Power & Memory Footprint | High (requires full TCP/IP and TLS stacks) | Very low (runs on microcontrollers with tens of KB of RAM)
 Browser & Web Support | Native everywhere | Not natively supported by browsers (requires a CoAP-to-HTTP proxy)
 
+## Code Example
+* https://github.com/up1/workshop-iot-farming-esp32/tree/main/workshop/esp32-rest-coap
+
