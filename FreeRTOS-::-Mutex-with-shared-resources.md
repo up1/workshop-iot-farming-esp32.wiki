@@ -49,3 +49,8 @@ void loop() {
   // Empty: FreeRTOS scheduler manages the tasks
 }
 ```
+
+## Key Rules
+* Same-task ownership. The task that calls `xSemaphoreTake()` must be the exact same task that calls `xSemaphoreGive()`
+* No interrupts. Never call mutex functions inside an Interrupt Service Routine (ISR). Mutexes rely on priority inheritance, which requires a task context
+* Include a delay or yield. If a task releases a mutex inside a tight while(1) loop without a vTaskDelay(), it will often re-acquire the mutex immediately before a waiting task on the same core gets a time slice
