@@ -79,4 +79,32 @@ void loop() {
 }
 ```
 
+## Example 3 :: Smooth brightness with analogWriteResolution()
+* Because human eyes notice small changes in dim light much more than in bright light, pairing 12-bit resolution with a simple gamma curve (pow()) makes the fade look completely linear to the human eye
+```
+const int ledPin = 4;
+const int maxSteps = 255; // Virtual steps for smooth loop
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  analogWriteResolution(ledPin, 12); // 12-bit hardware output (0-4095)
+}
+
+void loop() {
+  // Fade in with gamma correction
+  for (int i = 0; i <= maxSteps; i++) {
+    int pwmValue = pow((float)i / maxSteps, 2.2) * 4095;
+    analogWrite(ledPin, pwmValue);
+    delay(8);
+  }
+
+  // Fade out with gamma correction
+  for (int i = maxSteps; i >= 0; i--) {
+    int pwmValue = pow((float)i / maxSteps, 2.2) * 4095;
+    analogWrite(ledPin, pwmValue);
+    delay(8);
+  }
+}
+```
+
 
