@@ -7,6 +7,18 @@
 จึงใช้ PWM เข้ามาช่วยโดยการ เปิดและปิดไฟสลับกันเร็วมาก จนตาคนมองไม่เห็นการกะพริบ แต่จะเห็นเป็นความสว่างที่เปลี่ยนไปแทน
 ```
 
+## Brightness Level
+
+Brightness Level | PWM Value (0–255) | Duty Cycle (%) | Effect
+-- | -- | -- | --
+Off | 0 | 0% | Completely off
+Dim | 30 – 64 | ~12% – 25% | Faint glow
+Medium | 128 | 50% | Half power
+Bright | 200 | ~78% | High brightness
+Full | 255 | 100% | Maximum brightness
+
+
+
 ## ค่าสำคัญ 2 อย่างใน PWM
 1. Duty Cycle (รอบการทำงาน): คือสัดส่วนเวลาที่ "เปิดไฟ (ON)" เทียบกับเวลาทั้งหมดใน 1 รอบ มีหน่วยเป็นเปอร์เซ็นต์ (%)
    * Duty Cycle 0% = ปิดตลอดเวลา (ไฟดับ)
