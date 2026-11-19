@@ -52,6 +52,14 @@ void loop() {
 ```
 
 ### Demo code with FreeRTOS
+Example code to print Core CPU of Task
+```
+Serial.begin(115200);
+...
+Serial.printf("Led1 task running on core %d\n", xPortGetCoreID());
+```
+
+
 ```
 const int led1Pin = 4;
 const int led2Pin = 5;
